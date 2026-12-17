@@ -18,7 +18,7 @@ const {
   favicon,
   keywords,
   canonicalPath = Astro.url.pathname,
-  noindex = false,
+  noindex = false
 } = Astro.props;
 
 const site = "https://sdl.life";
@@ -37,8 +37,8 @@ const organizationSchema = {
     "https://sdl.contact",
     "https://sdl.hair",
     "https://phx.beauty",
-    "https://sdldwntwn.com",
-  ],
+    "https://sdldwntwn.com"
+  ]
 };
 
 const websiteSchema = {
@@ -48,35 +48,20 @@ const websiteSchema = {
   name: "sdl.life",
   url: site,
   description,
-  publisher: { "@id": `${site}/#organization` },
+  publisher: { "@id": `${site}/#organization` }
 };
 
 // Product/Offer schema — the core domain-for-sale entity (price on request)
 const productSchema = {
   "@context": "https://schema.org",
-  "@type": "Product",
+  "@type": "Thing",
   "@id": `${site}/#product`,
   name: "sdl.life",
   description:
     "Premium .life domain for luxury living, wellness, longevity, prosperity and active-adult lifestyle brands in Scottsdale, Arizona. Available for acquisition via confidential inquiry with secure escrow transfer.",
-  brand: { "@type": "Brand", name: "SDL Domains" },
   category: "Domain Name > Premium .life Domain",
   image: [image],
-  url: canonicalUrl,
-  offers: {
-    "@type": "Offer",
-    "@id": `${site}/#offer`,
-    url: canonicalUrl,
-    priceCurrency: "USD",
-    availability: "https://schema.org/InStock",
-    itemCondition: "https://schema.org/NewCondition",
-    seller: { "@id": `${site}/#organization` },
-    priceSpecification: {
-      "@type": "PriceSpecification",
-      priceCurrency: "USD",
-      name: "Price on request — serious offers from $25,000",
-    },
-  },
+  url: canonicalUrl
 };
 
 const faqSchema = {
@@ -88,34 +73,34 @@ const faqSchema = {
       name: "Is sdl.life for sale?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. sdl.life is available for acquisition by serious, well-capitalized buyers via confidential inquiry to sales@desertrich.com. Transfer is completed through a licensed escrow service.",
-      },
+        text: "Yes. sdl.life is available for acquisition by serious, well-capitalized buyers via confidential inquiry to sales@desertrich.com. Transfer is completed through a licensed escrow service."
+      }
     },
     {
       "@type": "Question",
       name: "How much does sdl.life cost?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Pricing is on request. Serious offers start from $25,000. Submit your intended use and offer for a confidential response within 24–48 hours.",
-      },
+        text: "Pricing is on request. Serious offers start from $25,000. Submit your intended use and offer for a confidential response within 24–48 hours."
+      }
     },
     {
       "@type": "Question",
       name: "How is the domain transferred securely?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "We use Escrow.com (or equivalent licensed escrow) with registrar push, Auth/EPP code, and full WHOIS transfer. Funds are released only after you confirm control of the domain.",
-      },
+        text: "We use Escrow.com (or equivalent licensed escrow) with registrar push, Auth/EPP code, and full WHOIS transfer. Funds are released only after you confirm control of the domain."
+      }
     },
     {
       "@type": "Question",
       name: "What is sdl.life best used for?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Wellness and longevity brands, 55+ active-adult living portals, luxury Scottsdale real estate, lifestyle media, coaching/prosperity brands, and hospitality experiences.",
-      },
-    },
-  ],
+        text: "Wellness and longevity brands, 55+ active-adult living portals, luxury Scottsdale real estate, lifestyle media, coaching/prosperity brands, and hospitality experiences."
+      }
+    }
+  ]
 };
 
 const breadcrumbSchema = {
@@ -128,9 +113,9 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       position: 3,
       name: "Domain Valuation Guide",
-      item: site + "/valuation-guide/",
-    },
-  ],
+      item: site + "/valuation-guide/"
+    }
+  ]
 };
 ---
 
